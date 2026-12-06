@@ -1,0 +1,20 @@
+.decode {
+  position: relative;
+  display: inline-block;
+}
+
+.decode-text,
+.decode-live {
+  white-space: pre-line;
+}
+
+/* The noise sits exactly over the real words, which hold the layout. */
+.decode-live {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.decode.is-scrambling .decode-text {
+  color: transparent;
+}

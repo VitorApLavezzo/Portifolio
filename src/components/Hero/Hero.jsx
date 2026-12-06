@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Reveal from '../Reveal/Reveal';
+import DotField from '../DotField/DotField';
 import stagger from '../../utils/stagger';
 import { CV_URL, GITHUB_URL, LINKEDIN_URL } from '../../constants';
 import vitorPhoto from '../../assets/vitor.png';
@@ -58,7 +59,7 @@ const Hero = () => {
 
   return (
     <header id="home" ref={heroRef} className="hero">
-      <div className="hero-dots" aria-hidden="true" />
+      <DotField hostRef={heroRef} />
       <div className="hero-glow" aria-hidden="true" />
 
       <Reveal className="hero-status">
@@ -71,7 +72,7 @@ const Hero = () => {
 
       <div className="hero-main">
         <div>
-          <h1 className="hero-name" aria-label="Vitor Lavezzo.">
+          <h1 className="hero-name" aria-label="Vitor Lavezzo." data-bot="hero">
             {NAME_LINES.map((line, lineIndex) => {
               const offset = NAME_LINES.slice(0, lineIndex).reduce((n, l) => n + l.length, 0);
               return (
@@ -97,7 +98,7 @@ const Hero = () => {
         {/* The reveal owns opacity/translate on the outer node; the tilt owns
             transform on the inner one, so the two never fight over `transform`. */}
         <Reveal className="hero-card-reveal">
-          <div ref={cardRef} className="hero-card">
+          <div ref={cardRef} className="hero-card" data-bot="hero-card">
             <div className="hero-card-frame">
               <img src={vitorPhoto} alt="Vitor Lavezzo" />
             </div>
@@ -122,11 +123,11 @@ const Hero = () => {
         </Reveal>
 
         <Reveal className="hero-cta" delay={stagger(2)}>
-          <a href={CV_URL} download className="hero-cv">
+          <a href={CV_URL} download className="hero-cv" data-bot="cv">
             Download CV
           </a>
           <div className="hero-socials">
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer">
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" data-bot="github">
               GitHub ↗
             </a>
             <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">

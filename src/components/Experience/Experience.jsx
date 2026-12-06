@@ -3,20 +3,34 @@ import { motion } from 'framer-motion';
 import Reveal from '../Reveal/Reveal';
 import stagger from '../../utils/stagger';
 import SectionLabel from '../SectionLabel/SectionLabel';
+import DecodeTitle from '../DecodeTitle/DecodeTitle';
 import './Experience.css';
+
+// The analyst role kept the same day-to-day work from Júnior to Pleno.
+const ANALYST_BULLETS = [
+  'Integração de farmácias, supermercados, petshops e lojas dos EUA, com foco em coleta de produtos.',
+  'Coleta de dados via ferramentas instaladas remotamente, web scraping e web services.',
+  'Stack: Python, Git, SQL Server, SQLite, PostgreSQL, Firebird, Oracle, Access, MySQL.',
+  'Desenvolvimento orientado a objetos como metodologia principal.',
+];
 
 const EXPERIENCES = [
   {
-    role: 'Analista de Integração Júnior',
+    role: 'Analista de Integração Pleno',
     company: 'NAPP',
-    period: 'Jan 2025 — Presente',
+    period: 'Set 2026 — Presente',
     current: true,
     bullets: [
-      'Integração de farmácias, supermercados, petshops e lojas dos EUA, com foco em coleta de produtos.',
-      'Coleta de dados via ferramentas instaladas remotamente, web scraping e web services.',
-      'Stack: Python, Git, SQL Server, SQLite, PostgreSQL, Firebird, Oracle, Access, MySQL.',
-      'Desenvolvimento orientado a objetos como metodologia principal.',
+      'Criação de agentes para automatizar processos do setor: análise automática de PRs, análise de logs das rotinas ETL para identificar erros e manutenção automática dessas rotinas.',
+      ...ANALYST_BULLETS,
     ],
+  },
+  {
+    role: 'Analista de Integração Júnior',
+    company: 'NAPP',
+    period: 'Jan 2025 — Set 2026',
+    current: false,
+    bullets: ANALYST_BULLETS,
   },
   {
     role: 'Assistente de Integração',
@@ -53,13 +67,11 @@ const Experience = () => {
       <div className="section-inner section-split">
         <div>
           <SectionLabel text="03 / EXPERIÊNCIA" />
-          <Reveal as="h2" className="section-title">
-            Trajetória
-          </Reveal>
+          <DecodeTitle text="Trajetória" className="section-title" />
           <p className="experience-lede">
-            3 cargos na NAPP,
+            4 cargos na NAPP,
             <br />
-            de estagiário a analista.
+            de estagiário a analista pleno.
           </p>
         </div>
 
@@ -69,7 +81,12 @@ const Experience = () => {
             const panelId = `experience-panel-${i}`;
 
             return (
-              <Reveal key={item.role} className="experience-item" delay={stagger(i)}>
+              <Reveal
+                key={item.role}
+                className="experience-item"
+                delay={stagger(i)}
+                data-bot="experience"
+              >
                 <button
                   type="button"
                   className="experience-trigger"
@@ -105,7 +122,7 @@ const Experience = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
                           duration: 0.5,
-                          delay: (bulletIndex % 4) * 0.06,
+                          delay: bulletIndex * 0.06,
                           ease: [0.19, 1, 0.22, 1],
                         }}
                       >

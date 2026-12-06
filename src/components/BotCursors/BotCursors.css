@@ -1,0 +1,167 @@
+/* ── Simulated cursors ────────────────────────────────────────────── */
+
+.bots {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.bot-arrow {
+  display: block;
+  transform-origin: 3px 2px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.bot-arrow path {
+  fill: var(--bot-color);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.bot-name,
+.bot-balloon {
+  position: absolute;
+  left: 14px;
+  white-space: nowrap;
+  transform-origin: 0 0;
+}
+
+.bot-name {
+  top: 18px;
+  padding: 2px 7px;
+  border-radius: 2px 8px 8px 8px;
+  background: var(--bot-color);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.bot-balloon {
+  top: 42px;
+  padding: 7px 11px;
+  border: 1px solid var(--bot-color);
+  border-radius: 2px 10px 10px 10px;
+  background: var(--panel-2);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transition: opacity 0.25s, transform 0.35s var(--ease-out-expo);
+}
+
+.bot-balloon.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Near the right edge the name and balloon hang to the left of the arrow. */
+.bot.is-flipped .bot-name,
+.bot.is-flipped .bot-balloon {
+  left: auto;
+  right: 6px;
+  transform-origin: 100% 0;
+}
+
+.bot.is-flipped .bot-name {
+  border-radius: 8px 2px 8px 8px;
+}
+
+.bot.is-flipped .bot-balloon {
+  border-radius: 10px 2px 10px 10px;
+}
+
+.bot-ripple {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--bot-color);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* What a bot is "looking at" gets a selection box, Figma-style. */
+[data-bot-selected] {
+  outline: 1px dashed var(--bot-color);
+  outline-offset: 6px;
+}
+
+/* On the orange contact band the bot colours wash out; use ink there. */
+.contact [data-bot-selected] {
+  outline-color: var(--on-signal);
+}
+
+/* ── Presence pill ────────────────────────────────────────────────── */
+
+.bots-presence {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: rgba(14, 19, 26, 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.bots-presence.is-lifted {
+  transform: translateY(-52px);
+}
+
+.bots-presence-dots {
+  display: flex;
+  padding-left: 2px;
+}
+
+.bots-presence-dots span {
+  width: 9px;
+  height: 9px;
+  margin-left: -3px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+}
+
+.bots-presence.is-off .bots-presence-dots {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.bots-presence button {
+  padding: 3px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.bots-presence button:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}

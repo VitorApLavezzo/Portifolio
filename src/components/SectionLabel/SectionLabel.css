@@ -12,3 +12,20 @@
 .section-label-ink {
   color: var(--on-signal);
 }
+
+/* Set by the scroll pipeline when its line reaches this node. */
+.section-label[data-lit]::after {
+  content: '  · 200 OK';
+  white-space: pre;
+  color: var(--pulse);
+  animation: labelOk 0.5s var(--ease-out-expo);
+}
+
+.section-label-ink[data-lit]::after {
+  color: var(--on-signal);
+  opacity: 0.6;
+}
+
+@keyframes labelOk {
+  from { opacity: 0; letter-spacing: 0.3em; }
+}

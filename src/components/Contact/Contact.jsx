@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Reveal from '../Reveal/Reveal';
 import SectionLabel from '../SectionLabel/SectionLabel';
+import DecodeTitle from '../DecodeTitle/DecodeTitle';
 import {
   CV_URL,
   EMAIL,
@@ -43,28 +44,24 @@ const Contact = () => {
       <div className="contact-inner">
         <SectionLabel text="05 / CONTATO" tone="ink" />
 
-        <Reveal as="h2" className="contact-title">
-          Vamos
-          <br />
-          conversar?
-        </Reveal>
+        <DecodeTitle text={'Vamos\nconversar?'} className="contact-title" />
 
         <Reveal className="contact-email-wrap">
-          <a ref={magnetRef} href={`mailto:${EMAIL}`} className="contact-email">
+          <a ref={magnetRef} href={`mailto:${EMAIL}`} className="contact-email" data-bot="contact">
             {EMAIL} ↗
           </a>
         </Reveal>
 
         <div className="contact-links">
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="contact-card">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="contact-card" data-bot="github">
             <span className="contact-card-label">GitHub</span>
             <span className="contact-card-value">{GITHUB_HANDLE} ↗</span>
           </a>
-          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="contact-card">
+          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="contact-card" data-bot="linkedin">
             <span className="contact-card-label">LinkedIn</span>
             <span className="contact-card-value">{LINKEDIN_HANDLE} ↗</span>
           </a>
-          <a href={CV_URL} download className="contact-card">
+          <a href={CV_URL} download className="contact-card" data-bot="cv">
             <span className="contact-card-label">Currículo</span>
             <span className="contact-card-value">Download PDF ↓</span>
           </a>

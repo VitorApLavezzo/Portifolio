@@ -1,6 +1,7 @@
 import Reveal from '../Reveal/Reveal';
 import stagger from '../../utils/stagger';
 import SectionLabel from '../SectionLabel/SectionLabel';
+import DecodeTitle from '../DecodeTitle/DecodeTitle';
 import './Education.css';
 
 const EDUCATION = [
@@ -35,14 +36,17 @@ const Education = () => (
     <div className="section-inner section-split">
       <div>
         <SectionLabel text="04 / EDUCAÇÃO" />
-        <Reveal as="h2" className="section-title">
-          Formação
-        </Reveal>
+        <DecodeTitle text="Formação" className="section-title" />
       </div>
 
       <div className="education-grid">
         {EDUCATION.map((item, i) => (
-          <Reveal key={item.course} className="education-card" delay={stagger(i)}>
+          <Reveal
+            key={item.course}
+            className="education-card"
+            delay={stagger(i)}
+            data-bot="education"
+          >
             <div className="education-card-meta">
               <span>{item.period}</span>
               <span className={item.status === 'Cursando' ? 'is-active' : ''}>
