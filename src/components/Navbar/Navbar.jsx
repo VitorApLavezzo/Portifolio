@@ -45,7 +45,7 @@ const Navbar = () => {
           ))}
         </div>
 
-        <a href={CV_URL} download className="navbar-cv">
+        <a href={CV_URL} download className="navbar-cv" data-bot="cv">
           CV ↓
         </a>
       </div>

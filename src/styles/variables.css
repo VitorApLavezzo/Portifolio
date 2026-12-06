@@ -39,6 +39,14 @@
   --on-signal: #14100b;
   --pulse: #3ecf8e;
   --grid-dot: #3a4656;
+  --sky: #6cb6ff;
+
+  /* Simulated visitors — kept clear of the orange accent so they never read
+     as part of the site's own UI. */
+  --bot-1: #ff6b9a;
+  --bot-2: #5aa9ff;
+  --bot-3: #b48cff;
+  --bot-4: #f5c542;
 }
 
 /* The design is dark-only, so the tokens above live on :root and no theme

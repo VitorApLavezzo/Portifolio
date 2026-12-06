@@ -1,0 +1,68 @@
+.pipeline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pipeline-trunk,
+.pipeline-branch {
+  fill: none;
+  stroke: url(#pipe-dim);
+  stroke-width: 1.5;
+}
+
+.pipeline-trunk--lit,
+.pipeline-branch--lit {
+  stroke: url(#pipe-lit);
+  stroke-width: 2;
+}
+
+/* Branches draw themselves out from the trunk when the head reaches them. */
+.pipeline-branch--lit {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s var(--ease-out-expo);
+}
+
+.pipeline-branch--lit.is-lit {
+  stroke-dashoffset: 0;
+}
+
+.pipeline-node {
+  fill: var(--ink);
+  stroke: url(#pipe-dim);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pipeline-node.is-lit {
+  fill: url(#pipe-lit);
+  stroke: url(#pipe-lit);
+  animation: pipelinePing 0.6s var(--ease-out-expo);
+}
+
+@keyframes pipelinePing {
+  from { transform: scale(2.2); }
+  to { transform: scale(1); }
+}
+
+.pipeline-packet {
+  fill: url(#pipe-lit);
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .pipeline-trunk,
+  .pipeline-branch {
+    stroke-width: 1;
+  }
+
+  .pipeline-trunk--lit,
+  .pipeline-branch--lit {
+    stroke-width: 1.5;
+  }
+}

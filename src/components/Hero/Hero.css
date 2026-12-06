@@ -8,17 +8,7 @@
   --y: 40%;
 }
 
-/* Dot grid, revealed only inside the cursor's halo */
-.hero-dots {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(320px circle at var(--x) var(--y), #000, transparent 70%);
-  mask-image: radial-gradient(320px circle at var(--x) var(--y), #000, transparent 70%);
-}
-
+/* The dot grid is a canvas now (DotField); only the warm glow stays in CSS. */
 .hero-glow {
   position: absolute;
   inset: 0;
@@ -71,6 +61,8 @@
 /* ── Name ─────────────────────────────────────────────────────────── */
 
 .hero-name {
+  /* Hug the words, so a bot's selection box frames the name, not the column. */
+  width: fit-content;
   font-size: clamp(64px, 11vw, 168px);
   line-height: 0.88;
   letter-spacing: -0.045em;

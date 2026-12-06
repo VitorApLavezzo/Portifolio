@@ -1,6 +1,7 @@
 import Reveal from '../Reveal/Reveal';
 import stagger from '../../utils/stagger';
 import SectionLabel from '../SectionLabel/SectionLabel';
+import DecodeTitle from '../DecodeTitle/DecodeTitle';
 import './Projects.css';
 
 const PROJECTS = [
@@ -32,15 +33,19 @@ const Projects = () => (
       <div className="projects-head">
         <div>
           <SectionLabel text="02 / PROJETOS" />
-          <Reveal as="h2" className="section-title">
-            Sistemas construídos
-          </Reveal>
+          <DecodeTitle text="Sistemas construídos" className="section-title" />
         </div>
         <p className="projects-lede">Do desenho do banco de dados à interface final.</p>
       </div>
 
       {PROJECTS.map((project, i) => (
-        <Reveal as="article" key={project.name} className="project" delay={stagger(i)}>
+        <Reveal
+          as="article"
+          key={project.name}
+          className="project"
+          delay={stagger(i)}
+          data-bot={`project:${project.name}`}
+        >
           <span className="project-num">{String(i + 1).padStart(2, '0')}</span>
 
           <div>

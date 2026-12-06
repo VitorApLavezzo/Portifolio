@@ -1,60 +1,19 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import useScramble from '../../hooks/useScramble';
+import { LABEL_GLYPHS } from '../../utils/scramble';
 import './SectionLabel.css';
-
-const GLYPHS = '▚▞█▓▒░/<>_#01';
-const FRAMES = 18;
-const FRAME_MS = 35;
 
 /**
  * The numbered section eyebrow ("01 / SKILLS"). On first scroll-in the text
- * decodes from noise into its final characters — the one flourish that carries
- * the "systems" identity across every section heading.
+ * decodes from noise into its final characters. It is also a node of the
+ * scroll pipeline, which marks it `data-lit` once the line reaches it.
  */
 const SectionLabel = ({ text, tone = 'signal' }) => {
   const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-
-    let intervalId;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-
-          let frame = 0;
-          intervalId = window.setInterval(() => {
-            frame += 1;
-            const revealed = (frame / FRAMES) * text.length;
-            el.textContent = [...text]
-              .map((char, i) =>
-                char === ' ' || i < revealed
-                  ? char
-                  : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
-              )
-              .join('');
-            if (frame >= FRAMES) {
-              window.clearInterval(intervalId);
-              el.textContent = text;
-            }
-          }, FRAME_MS);
-        });
-      },
-      { rootMargin: '0px 0px -8% 0px' }
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      window.clearInterval(intervalId);
-      el.textContent = text;
-    };
-  }, [text]);
+  useScramble(ref, text, { glyphs: LABEL_GLYPHS });
 
   return (
-    <div ref={ref} className={`section-label section-label-${tone}`}>
+    <div ref={ref} className={`section-label section-label-${tone}`} data-pipeline-node="">
       {text}
     </div>
   );

@@ -41,3 +41,105 @@
     gap: 8px;
   }
 }
+
+/* ── Physics box (desktop with a mouse) ───────────────────────────── */
+
+.skills-hint {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.skills-box {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--ink-2);
+  background-image: radial-gradient(var(--hairline) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.skills-box.is-dragging {
+  cursor: grabbing;
+}
+
+.skill-tag {
+  --tag-color: var(--muted);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border: 1px solid var(--tag-color);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  /* Parked off-box until the physics places it. */
+  transform: translate(-999px, -999px);
+  will-change: transform;
+  transition: background-color 0.2s;
+}
+
+.skill-tag::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tag-color);
+}
+
+.skill-tag:hover {
+  background: var(--panel-2);
+}
+
+.skill-tag--backend { --tag-color: var(--signal); }
+.skill-tag--data { --tag-color: var(--pulse); }
+.skill-tag--frontend { --tag-color: var(--sky); }
+.skill-tag--tools { --tag-color: var(--muted); }
+
+/* The everyday stack is the one solid piece in the pile. */
+.skills-box .skill-tag--backend {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.skills-box .skill-tag--backend::before {
+  background: var(--on-signal);
+}
+
+.skills-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.skills-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skills-legend-item::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tag-color);
+}
